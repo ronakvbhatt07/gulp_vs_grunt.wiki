@@ -20,3 +20,50 @@ Gulp is a task/build runner for development. It allows you to do a lot of stuff 
 * Grunt plug-ins often perform multiple tasks; Gulp plug-ins are designed to do one thing only.
 * Grunt requires plug-ins for basic functionality such as file watching; Gulp has them built-in.
 * Grunt uses JSON-like data configuration files; Gulp uses leaner, simpler JavaScript code.
+* In Grunt , every task is an array of different plugin configurations that can be executed in sequential manner. Sample **gruntfile.js :**
+         
+            grunt.initConfig({
+               clean: {
+                  src: ['build/app.js', 'build/vendor.js']
+               },
+  
+              copy: {
+                files: [{
+                   src: 'build/app.js',
+                   dest: 'build/dist/app.js'
+               }]
+              }
+  
+             concat: {
+                build/app.js': ['build/vendors.js', 'build/app.js']
+             }
+  
+             // ... other task configurations ...
+  
+          });
+
+          grunt.registerTask('build', ['clean', 'bower', 'browserify', 'concat', 'copy']);
+
+* Gulp on the other hand is all about streams and building complex pipelines with ease. Sample **gulpfile.js** 
+
+        //import the necessary gulp plugins
+        var gulp = require('gulp');
+        var sass = require('gulp-sass');
+        var minifyCss = require('gulp-minify-css');
+        var rename = require('gulp-rename');
+
+        //declare the task
+        gulp.task('sass', function(done) {
+          gulp.src('./scss/ionic.app.scss')
+            .pipe(sass())
+            .pipe(gulp.dest('./www/css/'))
+            .pipe(minifyCss({
+              keepSpecialComments: 0
+          }))
+          .pipe(rename({ extname: '.min.css' }))
+          .pipe(gulp.dest('./www/css/'))
+          .on('end', done);
+        });
+ 
+* In Grunt every file needs source and destination to be specified because dealing with IO , each task access files separately like opening the file , applying the changes and closing the file. These all doubles the effort and make very much slower compare to Gulp. Gulp uses _Node.js_ streams, and it executes faster as it does not have to operations like open/close file.
+
