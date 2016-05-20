@@ -12,6 +12,7 @@ Grunt is a task-based command line build tool for JavaScript projects. It is wri
 
 Gulp is a task/build runner for development. It allows you to do a lot of stuff within your development workflow. You can compile sass files, uglify and compress js files and much more.
 
+###Difference between Grunt and Gulp###
 
 * Grunt focuses on configurations, while Gulp focuses on code. 
 * Grunt was built around a set of built-in and commonly used tasks, while gulp came around with the idea of enforcing nothing but how community-developed micro-tasks should connect to eachother.
